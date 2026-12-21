@@ -1,0 +1,11 @@
+server:
+  address: 127.0.0.1
+  port: ${API_PORT:8082}
+
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/formation
+          audiences: formation-api
