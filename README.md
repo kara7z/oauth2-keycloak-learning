@@ -56,7 +56,7 @@ The links below are screenshots from the running lab, captured with the client o
 | [6](captures/06.png) | Sign in as Bob in a private window and open `/call/api/admin/stats` | `200`, sample admin stats |
 | [7](captures/07.png) | Send a modified or expired lab token directly to `/api/me` | `401` |
 
-Capture 7 uses a modified token obtained via the regular PKCE login. To try the alternative expiration test from the PDF, save the access token displayed by the client while it is valid. After the displayed expiry plus 60 seconds (Spring Security’s default clock skew), send that same token directly, so the client cannot refresh it for you. In Bash:
+Capture 7 uses a modified token obtained via the regular PKCE login. To sign out, open `http://localhost:18081/logout` (or `/logout` on the client); the client ends both its session and the Keycloak session, then returns to the sign-in page. To try the alternative expiration test from the PDF, save the access token displayed by the client while it is valid. After the displayed expiry plus 60 seconds (Spring Security’s default clock skew), send that same token directly, so the client cannot refresh it for you. In Bash:
 
 ```bash
 read -rs -p 'Paste the lab access token: ' TOKEN

@@ -45,6 +45,7 @@ class ClientController {
                 %s
 
                 Try /call/api/me and /call/api/admin/stats
+                Sign out: /logout
                 """.formatted(user.getPreferredUsername(), accessToken.getExpiresAt(),
                 scopes, accessToken.getTokenValue());
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(page);
