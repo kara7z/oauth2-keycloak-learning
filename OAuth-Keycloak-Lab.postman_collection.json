@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "OAuth Keycloak Lab",
-    "description": "Start Keycloak, resource-server, and client-app first. The URLs use port 8082 for the API and 18081 for the client. If a port differs, edit the URL directly in the request.\n\nTo test the API: sign in as Alice in your browser and copy the access token from the client home page. Paste it into Authorization > Bearer Token on each Alice request, without the Bearer prefix. Sign in as Bob in a private window and do the same on Bob's request. The public and no-token requests work without signing in.\n\nThe client-app folder is optional. Its first request shows the login redirect. On other client requests, edit the Cookie header in the request itself: replace PASTE_SESSION_ID_HERE with the JSESSIONID from the client site's browser cookies. Keep filled tokens and cookies local; don't export or share them.",
+    "description": "Start Keycloak, resource-server, and client-app first. The URLs use port 8082 for the API and 18081 for the client. If a port differs, edit the URL directly in the request.\n\nTo test the API: sign in as Alice in your browser and copy the access token from the client home page. Paste it into Authorization > Bearer Token on each Alice request, without the Bearer prefix. Sign in as Bob in a private window and do the same on Bob's request. The public and no-token requests work without signing in.\n\nThe client-app folder is optional. Its first request shows the login redirect. On other client requests, edit the Cookie header in the request itself: replace PASTE_SESSION_ID_HERE with the JSESSIONID from the client site's browser cookies. Sign out returns the redirect to Keycloak logout and ends that client session. Keep filled tokens and cookies local; don't export or share them.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -103,6 +103,17 @@
             "auth": { "type": "noauth" },
             "header": [{ "key": "Cookie", "value": "JSESSIONID=PASTE_SESSION_ID_HERE" }],
             "url": "http://localhost:18081/call/api/admin/stats"
+          }
+        },
+        {
+          "name": "Sign out",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "request": {
+            "method": "GET",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Cookie", "value": "JSESSIONID=PASTE_SESSION_ID_HERE" }],
+            "url": "http://localhost:18081/logout",
+            "description": "Returns 302 to the Keycloak logout URL with id_token_hint and post_logout_redirect_uri. The client session is ended."
           }
         }
       ]
