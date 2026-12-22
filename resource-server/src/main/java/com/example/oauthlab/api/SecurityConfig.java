@@ -2,6 +2,7 @@ package com.example.oauthlab.api;
 
 import java.util.Collection;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
@@ -43,17 +44,17 @@ class SecurityConfig {
     private Collection<GrantedAuthority> readAuthorities(Jwt token) {
         Collection<GrantedAuthority> authorities = new LinkedHashSet<>(scopeConverter.convert(token));
 
-        Object realmAccess = token.getClaim("realm_access");
-        if (!(realmAccess instanceof Map<?, ?> realm)) {
+        Map<String, List<String>> realmAccess = token.getClaim("realm_access");
+        if (realmAccess == null) {
             return authorities;
         }
-        Object realmRoles = realm.get("roles");
-        if (!(realmRoles instanceof Collection<?> roles)) {
+        List<String> realmRoles = realmAccess.get("roles");
+        if (realmRoles == null) {
             return authorities;
         }
 
-        for (Object role : roles) {
-            if (role instanceof String roleName && !roleName.isBlank()) {
+        for (String roleName : realmRoles) {
+            if (roleName != null && !roleName.isBlank()) {
                 String authorityName = "ROLE_" + roleName.toUpperCase(Locale.ROOT);
                 authorities.add(new SimpleGrantedAuthority(authorityName));
             }
