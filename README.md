@@ -34,6 +34,8 @@ Open the client at the `CLIENT_PORT` from `.env`, which is `http://localhost:808
 | OIDC client | `http://localhost:${CLIENT_PORT}` |
 | Protected API | `http://localhost:${API_PORT}` |
 
+The full URL reference for Keycloak, the client, the API, and the Google callback is in [ENDPOINTS.md](ENDPOINTS.md).
+
 | Lab account | Username from `.env` | Password from `.env` | Realm roles |
 |---|---|---|---|
 | Client user | `ALICE_USERNAME` | `ALICE_PASSWORD` | `user` |
