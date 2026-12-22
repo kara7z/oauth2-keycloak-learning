@@ -42,6 +42,8 @@ Open the client at the `CLIENT_PORT` from `.env`, which is `http://localhost:808
 
 These are disposable local credentials. Keep `.env` private; it is ignored by Git. Usernames and passwords are read when Keycloak first imports the realm, so changing them later in `.env` does not rename existing users. To apply them, create a fresh Keycloak container with `docker compose down` then `docker compose up -d`; this also removes any changes made in the admin console, such as a Google identity provider. The client displays the access token so you can inspect it locally; redact it in screenshots. Use the authorization-code flow for the lab, including the direct API tests. Keycloak’s password grant stays disabled.
 
+See [GOOGLE-OAUTH2.md](GOOGLE-OAUTH2.md) for adding Google sign-in through Keycloak.
+
 ## Demo checklist
 
 The links below are screenshots from the running lab, captured with the client on `18081` and the API on `18082`. The test commands use the default ports. See [REPONSES.md](REPONSES.md) for the discovery fields, Alice's observed JWT claims, and the nine comprehension questions.
