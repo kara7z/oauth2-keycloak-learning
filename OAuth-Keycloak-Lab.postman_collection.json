@@ -1,0 +1,111 @@
+{
+  "info": {
+    "name": "OAuth Keycloak Lab",
+    "description": "Start Keycloak, resource-server, and client-app first. The URLs use port 8082 for the API and 18081 for the client. If a port differs, edit the URL directly in the request.\n\nTo test the API: sign in as Alice in your browser and copy the access token from the client home page. Paste it into Authorization > Bearer Token on each Alice request, without the Bearer prefix. Sign in as Bob in a private window and do the same on Bob's request. The public and no-token requests work without signing in.\n\nThe client-app folder is optional. Its first request shows the login redirect. On other client requests, edit the Cookie header in the request itself: replace PASTE_SESSION_ID_HERE with the JSESSIONID from the client site's browser cookies. Keep filled tokens and cookies local; don't export or share them.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Resource server — direct API calls",
+      "item": [
+        {
+          "name": "Public endpoint — 200",
+          "request": {
+            "method": "GET",
+            "auth": { "type": "noauth" },
+            "url": "http://localhost:8082/api/public"
+          }
+        },
+        {
+          "name": "My profile without a token — 401",
+          "request": {
+            "method": "GET",
+            "auth": { "type": "noauth" },
+            "url": "http://localhost:8082/api/me"
+          }
+        },
+        {
+          "name": "Alice's profile — 200",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "", "type": "string" }]
+            },
+            "url": "http://localhost:8082/api/me",
+            "description": "The response shows Alice's username and ROLE_USER."
+          }
+        },
+        {
+          "name": "Admin stats as Alice — 403",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "", "type": "string" }]
+            },
+            "url": "http://localhost:8082/api/admin/stats",
+            "description": "Alice has a valid token but does not have ROLE_ADMIN."
+          }
+        },
+        {
+          "name": "Admin stats as Bob — 200",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "", "type": "string" }]
+            },
+            "url": "http://localhost:8082/api/admin/stats",
+            "description": "Bob has ROLE_ADMIN and can see the sample stats."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Client app — browser session",
+      "item": [
+        {
+          "name": "Open client without a session — 302",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "request": {
+            "method": "GET",
+            "auth": { "type": "noauth" },
+            "url": "http://localhost:18081/",
+            "description": "The Location header points to the start of the OAuth login flow. Complete login in the browser."
+          }
+        },
+        {
+          "name": "Client home as Alice — 200",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "request": {
+            "method": "GET",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Cookie", "value": "JSESSIONID=PASTE_SESSION_ID_HERE" }],
+            "url": "http://localhost:18081/"
+          }
+        },
+        {
+          "name": "Client forwards Alice's profile request — 200",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "request": {
+            "method": "GET",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Cookie", "value": "JSESSIONID=PASTE_SESSION_ID_HERE" }],
+            "url": "http://localhost:18081/call/api/me"
+          }
+        },
+        {
+          "name": "Client forwards Alice's admin request — 403",
+          "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
+          "request": {
+            "method": "GET",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Cookie", "value": "JSESSIONID=PASTE_SESSION_ID_HERE" }],
+            "url": "http://localhost:18081/call/api/admin/stats"
+          }
+        }
+      ]
+    }
+  ]
+}
