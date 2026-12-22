@@ -36,13 +36,19 @@ Use `localhost` for both the browser and the redirect URI. Google requires an ex
 2. Sign in with `KEYCLOAK_ADMIN_USERNAME` and `KEYCLOAK_ADMIN_PASSWORD` from `.env`.
 3. Select the **formation** realm.
 4. Go to **Identity providers -> Add provider -> Google**.
-5. Fill in these values:
+5. In **General settings**, fill in:
    - **Alias:** `google`
+   - **Display name:** `Google`
    - **Client ID:** the ID from Google Cloud
    - **Client Secret:** the secret from Google Cloud
-   - **Default scopes:** `openid profile email`
-   - Enable **Trust Email** if you do not want Keycloak to verify the Google email again.
-6. Save the provider.
+   - Leave **Redirect URI** unchanged.
+6. Open **Advanced settings** and find **Scopes**. In newer Keycloak versions this field is called **Scopes** instead of **Default scopes**. Enter:
+   ```text
+   openid profile email
+   ```
+   If the field already shows these scopes as its default, keep it.
+7. Optional: enable **Trust Email** if you do not want Keycloak to verify the Google email again.
+8. Click **Add** (or **Save** if you are editing the provider).
 
 Do not commit the Google client secret to Git. Enter it in the Keycloak admin console and keep it there.
 
