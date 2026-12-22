@@ -6,10 +6,10 @@
   },
   "item": [
     {
-      "name": "Resource server — direct API calls",
+      "name": "Resource server",
       "item": [
         {
-          "name": "Public endpoint — 200",
+          "name": "Public info",
           "request": {
             "method": "GET",
             "auth": { "type": "noauth" },
@@ -17,7 +17,7 @@
           }
         },
         {
-          "name": "My profile without a token — 401",
+          "name": "Profile without signing in",
           "request": {
             "method": "GET",
             "auth": { "type": "noauth" },
@@ -25,7 +25,7 @@
           }
         },
         {
-          "name": "Alice's profile — 200",
+          "name": "Alice's profile",
           "request": {
             "method": "GET",
             "auth": {
@@ -37,7 +37,7 @@
           }
         },
         {
-          "name": "Admin stats as Alice — 403",
+          "name": "Admin stats as Alice",
           "request": {
             "method": "GET",
             "auth": {
@@ -49,7 +49,7 @@
           }
         },
         {
-          "name": "Admin stats as Bob — 200",
+          "name": "Admin stats as Bob",
           "request": {
             "method": "GET",
             "auth": {
@@ -63,10 +63,10 @@
       ]
     },
     {
-      "name": "Client app — browser session",
+      "name": "Client app",
       "item": [
         {
-          "name": "Open client without a session — 302",
+          "name": "Open the sign-in page",
           "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
           "request": {
             "method": "GET",
@@ -76,7 +76,7 @@
           }
         },
         {
-          "name": "Client home as Alice — 200",
+          "name": "Open the client as Alice",
           "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
           "request": {
             "method": "GET",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "name": "Client forwards Alice's profile request — 200",
+          "name": "View Alice's profile",
           "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
           "request": {
             "method": "GET",
@@ -96,7 +96,7 @@
           }
         },
         {
-          "name": "Client forwards Alice's admin request — 403",
+          "name": "View admin stats as Alice",
           "protocolProfileBehavior": { "followRedirects": false, "disableCookies": true },
           "request": {
             "method": "GET",
