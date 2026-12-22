@@ -34,7 +34,7 @@ Use `localhost` for both the browser and the redirect URI. Google requires an ex
 
 1. Open the Keycloak admin console at [http://localhost:8180/admin/](http://localhost:8180/admin/).
 2. Sign in with `KEYCLOAK_ADMIN_USERNAME` and `KEYCLOAK_ADMIN_PASSWORD` from `.env`.
-3. Select the **formation** realm.
+3. Select the **formation** realm. Do not add the provider in the **master** realm: the lab client uses `formation`, so a Google provider in `master` will not appear on its login page.
 4. Go to **Identity providers -> Add provider -> Google**.
 5. In **General settings**, fill in:
    - **Alias:** `google`
@@ -102,7 +102,7 @@ Do **not** recreate the container with `docker compose down` and `docker compose
 | Symptom | What to check |
 |---|---|
 | Google shows `redirect_uri_mismatch` | The Authorized redirect URI in Google Cloud must be exactly `http://localhost:8180/realms/formation/broker/google/endpoint`. Check for `https`, `127.0.0.1`, or a trailing slash. |
-| Google shows `invalid_client` | The Client ID or Client secret in Keycloak does not match the Google OAuth client. Copy them again from Google Cloud. |
+| Google shows `invalid_client` or “The OAuth client was not found” | The Client ID in Keycloak does not exactly match the Google OAuth client. Check for a trailing space or newline, make sure the provider is in the **formation** realm, and confirm the client has not been deleted in Google Cloud. After changing the Client ID, Keycloak requires you to re-enter the Client Secret. |
 | No **Sign in with Google** button | Check that the provider is enabled and **Hide on login page** is off in the Keycloak provider settings. |
 | Login fails after choosing a Google account | Check that your Google account is listed under **Test users** while the consent screen is in Testing mode. |
 | Keycloak shows a connection error during login | Check that the Keycloak container can reach `accounts.google.com`, including any proxy or firewall. |
