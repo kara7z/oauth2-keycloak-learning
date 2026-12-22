@@ -4,14 +4,17 @@ A local Spring Boot project for practicing and explaining **Authorization Code +
 
 ## Run locally
 
-You need Java 17, Maven, and Docker Compose. Run the following from this directory:
+You need Java 17, Maven, and Docker Compose. Copy the environment template, then start Keycloak and build both apps:
 
 ```bash
+cp .env.example .env
 docker compose up -d
 mvn -q clean package
 ```
 
-Wait until [the OpenID Connect discovery URL](http://localhost:8180/realms/formation/.well-known/openid-configuration) returns JSON. Start each app in its own terminal, in this order:
+The ports and local demo passwords live in `.env`. Docker Compose reads it automatically, and both Spring apps import it, so plain `java -jar` picks up the same values. The template uses client port `8081` and API port `8082`.
+
+Wait until [the OpenID Connect discovery URL](http://localhost:8180/realms/formation/.well-known/openid-configuration) returns JSON. Start each app in its own terminal from this directory, in this order:
 
 ```bash
 java -jar resource-server/target/resource-server-1.0.0-SNAPSHOT.jar
@@ -21,25 +24,23 @@ java -jar resource-server/target/resource-server-1.0.0-SNAPSHOT.jar
 java -jar client-app/target/client-app-1.0.0-SNAPSHOT.jar
 ```
 
-Open [the client](http://localhost:8081/). Use `localhost` in the browser so the callback matches the exact redirect URI registered with Keycloak.
+Open the client at the `CLIENT_PORT` from `.env`, which is `http://localhost:8081/` by default. Use `localhost` in the browser so the callback matches the exact redirect URI registered with Keycloak.
 
-**If port 8081 is busy:** use `CLIENT_PORT=18081 docker compose up -d` when starting Keycloak for the first time, then start the client with `CLIENT_PORT=18081 java -jar client-app/target/client-app-1.0.0-SNAPSHOT.jar`. Open `http://localhost:18081/`. If the realm was already imported, update the client’s **Valid redirect URIs** in the Keycloak console to `http://localhost:18081/login/oauth2/code/keycloak`; Keycloak skips imports for existing realms.
-
-**If port 8082 is busy:** prefix both Java start commands with `API_PORT=18082`. The client will forward requests to `18082`, and direct API calls must also use that port.
+**If a port is busy:** change `CLIENT_PORT` or `API_PORT` in `.env` before the first Keycloak start. Keycloak registers the client redirect with the `CLIENT_PORT` it was started with, so changing it later requires updating the client’s **Valid redirect URIs** in the Keycloak console. If you change `API_PORT`, the client follows it automatically.
 
 | Service | Local address |
 |---|---|
 | Keycloak | `http://localhost:8180` |
-| OIDC client | `http://localhost:8081` |
-| Protected API | `http://localhost:8082` |
+| OIDC client | `http://localhost:${CLIENT_PORT}` |
+| Protected API | `http://localhost:${API_PORT}` |
 
-| Lab account | Password | Realm roles |
-|---|---|---|
-| `alice` | `alice-demo-password` | `user` |
-| `bob` | `bob-demo-password` | `user`, `admin` |
-| `lab-admin` | `keycloak-demo-password` | Keycloak admin console only |
+| Lab account | Username from `.env` | Password from `.env` | Realm roles |
+|---|---|---|---|
+| Client user | `ALICE_USERNAME` | `ALICE_PASSWORD` | `user` |
+| Client admin | `BOB_USERNAME` | `BOB_PASSWORD` | `user`, `admin` |
+| Keycloak console | `KEYCLOAK_ADMIN_USERNAME` | `KEYCLOAK_ADMIN_PASSWORD` | Keycloak admin console only |
 
-These are disposable local credentials. The client displays the access token so you can inspect it locally; redact it in screenshots. Use the authorization-code flow for the lab, including the direct API tests. Keycloak’s password grant stays disabled.
+These are disposable local credentials. Keep `.env` private; it is ignored by Git. Usernames and passwords are read when Keycloak first imports the realm, so changing them later in `.env` does not rename existing users. To apply them, create a fresh Keycloak container with `docker compose down` then `docker compose up -d`; this also removes any changes made in the admin console, such as a Google identity provider. The client displays the access token so you can inspect it locally; redact it in screenshots. Use the authorization-code flow for the lab, including the direct API tests. Keycloak’s password grant stays disabled.
 
 ## Demo checklist
 
@@ -90,7 +91,7 @@ To practice without a walkthrough, try adding a `manager` realm role and a separ
 
 | Checkpoint | What to show |
 |---|---|
-| 0 — Start Keycloak | Sign in to the [admin console](http://localhost:8180/admin/) as `lab-admin`. |
+| 0 — Start Keycloak | Sign in to the [admin console](http://localhost:8180/admin/) with `KEYCLOAK_ADMIN_USERNAME` and `KEYCLOAK_ADMIN_PASSWORD` from `.env`. |
 | 1 — Configure the realm | In `formation`, find the realm roles `user` and `admin`, their assignments on Alice and Bob, and the public client `formation-client`. Show the discovery JSON. The [realm import](keycloak/formation-realm.json) preconfigures these items. |
 | 2 — Protect the API | Show captures 1 and 2, or run the same requests live. |
 | 3 — Sign in through the client | Show capture 3, or demonstrate the Keycloak redirect and callback. |

@@ -3,10 +3,12 @@ services:
     image: quay.io/keycloak/keycloak:26.8.4
     command: start-dev --import-realm
     environment:
-      KC_BOOTSTRAP_ADMIN_USERNAME: lab-admin
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USERNAME:-lab-admin}
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-keycloak-demo-password}
       LAB_CLIENT_PORT: ${CLIENT_PORT:-8081}
+      LAB_ALICE_USERNAME: ${ALICE_USERNAME:-alice}
       LAB_ALICE_PASSWORD: ${ALICE_PASSWORD:-alice-demo-password}
+      LAB_BOB_USERNAME: ${BOB_USERNAME:-bob}
       LAB_BOB_PASSWORD: ${BOB_PASSWORD:-bob-demo-password}
     ports:
       - "127.0.0.1:8180:8080"

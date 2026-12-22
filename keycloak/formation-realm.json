@@ -38,11 +38,11 @@
   ],
   "users": [
     {
-      "username": "alice",
+      "username": "${LAB_ALICE_USERNAME}",
       "enabled": true,
       "firstName": "Alice",
       "lastName": "Demo",
-      "email": "alice@example.test",
+      "email": "${LAB_ALICE_USERNAME}@example.test",
       "emailVerified": true,
       "credentials": [
         { "type": "password", "value": "${LAB_ALICE_PASSWORD}", "temporary": false }
@@ -50,11 +50,11 @@
       "realmRoles": ["user"]
     },
     {
-      "username": "bob",
+      "username": "${LAB_BOB_USERNAME}",
       "enabled": true,
       "firstName": "Bob",
       "lastName": "Demo",
-      "email": "bob@example.test",
+      "email": "${LAB_BOB_USERNAME}@example.test",
       "emailVerified": true,
       "credentials": [
         { "type": "password", "value": "${LAB_BOB_PASSWORD}", "temporary": false }
